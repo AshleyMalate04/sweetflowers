@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { collections, links, photo, pieces, questions } from './content.js';
-import { Icon, Rose } from './components/Icons.jsx';
+import { Icon } from './components/Icons.jsx';
 import { Opening } from './components/FloralMotion.jsx';
 import { GrowingBranch } from './components/GrowingBranch.jsx';
 import { Moments } from './components/Moments.jsx';
@@ -23,11 +23,12 @@ const heroOutline = 'M.27 .032C.39-.014 .53 .087 .67 .05C.80 .016 .90-.012 1.026
 
 const mobileHeroOutline = 'M.11 .151C.222 .047 .398 .013 .54 .09C.657 .152 .723 .074 .83 .048C.922 .025 .993 .062 1.039 .137L1.026 .61C.997 .743 .92 .841 .785 .877C.662 .912 .56 .866 .451 .912C.34 .958 .206 .943 .13 .866C.068 .805 .118 .723 .078 .656C.034 .584 .013 .557 .031 .472C.05 .384 .027 .229 .11 .151Z';
 
-function Brand() {
+function Brand({ light = false }) {
+  const logo = light ? 'logo-branco.png' : 'logo-verde.png';
+
   return (
     <a className="brand" href="#inicio" aria-label="Sweet Flowers Maputo, início">
-      <Rose className="brand-rose" />
-      <span><strong>Sweet Flowers</strong><small>MAPUTO · EST. 2014</small></span>
+      <img src={`${import.meta.env.BASE_URL}images/${logo}`} alt="" width="1024" height="1024" loading={light ? 'lazy' : 'eager'} />
     </a>
   );
 }
@@ -216,7 +217,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div><Brand /><p>Arte floral e presentes feitos à mão em Maputo desde 2014.</p></div>
+          <div><Brand light /><p>Arte floral e presentes feitos à mão em Maputo desde 2014.</p></div>
           <div><h2>Explorar</h2><ul>{navigation.map(([name, target]) => <li key={target}><a href={target}>{name}</a></li>)}</ul></div>
           <div><h2>Contactos</h2><ul><li><a href={links.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp · {links.telephone}</a></li><li>Entregas em Maputo e Matola</li><li>Encomendas personalizadas com antecedência</li></ul></div>
           <div><h2>Redes sociais</h2><div className="socials">
